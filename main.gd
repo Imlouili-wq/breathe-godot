@@ -56,6 +56,15 @@ func plant(p: Vector3, color: Color) -> void:
 		var l := shape(leaf,tip,leafmat,root)
 		l.scale = Vector3(0.7,0.09,1.25)
 		l.rotation = Vector3(0.35,a,0.3)
+func monstera(p: Vector3) -> void:
+	var root := Node3D.new()
+	add_child(root)
+	root.position = p
+	plants.append(root)
+	var model := preload("res://assets/monstera.glb").instantiate() as Node3D
+	root.add_child(model)
+	model.position.y = 0.2
+
 func _ready() -> void:
 	var wood := material(Color("b78b68"))
 	var gold := material(Color("d4b68b"),0.65)
@@ -71,7 +80,7 @@ func _ready() -> void:
 			box(Vector3(x,1.8,z),Vector3(0.07,3.6,0.07),gold,self)
 	for i in range(3):
 		plant(Vector3(-1.5+i*1.5,0.9,-2.5),Color("477d50").lightened(i*0.08))
-	plant(Vector3(0,0,0),Color("326b48"))
+	monstera(Vector3(0,0,0))
 	var world := WorldEnvironment.new()
 	env = Environment.new()
 	env.background_mode = Environment.BG_COLOR
@@ -146,7 +155,7 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(held):
 		cam.position.y = lerpf(cam.position.y,target_height,minf(delta*3.0,1.0))
 		camera_update()
-	label.text = "FPS: %d | plant %d/4" % [Engine.get_frames_per_second(),selected+1]
+	label.text = "Monstera test | FPS: %d | plant %d/4" % [Engine.get_frames_per_second(),selected+1]
 
 var scenery: MeshInstance3D
 var scenery_mat: StandardMaterial3D
